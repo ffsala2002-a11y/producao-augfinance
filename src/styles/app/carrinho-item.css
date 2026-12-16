@@ -149,7 +149,6 @@
     flex: 1;
     padding: 5px 20px;
     border-radius: 12px;
-    background: rgba(233, 233, 233, 1);
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -158,6 +157,8 @@
     align-items: center;
     gap: 3px;
     transition: all 0.2s;
+    background: hsl(0, 0%, 100%);
+    box-shadow: var(--sombra-02);
 }
 
 .btn-garantia .description {

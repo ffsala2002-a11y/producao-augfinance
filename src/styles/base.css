@@ -41,6 +41,9 @@ button { cursor: pointer; }
     --gradient-primary: linear-gradient(90deg, var(--marca) 0%, var(--marca) 100%);
     --gradient-secondary: linear-gradient(90deg, var(--marca-2) 0%, var(--marca-2) 100%);
 
+    --sombra-01: rgba(9, 30, 66, 0.25) 0px 1px 1px, rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
+    --sombra-02: rgba(0, 0, 0, 0.1) 0px 0px 5px 0px, rgba(0, 0, 0, 0.1) 0px 0px 1px 0px;
+    --sombra-03: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
 
     /* Tokens da tela de loading (spiner) */
     --blur-fundo: blur(5px);
