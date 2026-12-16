@@ -102,7 +102,7 @@
 
 .box-avatar {
     position: absolute;
-    bottom: 8rem;
+    top: 21rem;
     left: 50%;
     transform: translateX(-50%);
     width: 90%;
@@ -623,7 +623,7 @@
 
 .menu-lateral .upload .box-priv {
     position: absolute;
-    bottom: 2rem;
+    bottom: 16rem;
     left: auto;
     width: 100%;
     height: auto;

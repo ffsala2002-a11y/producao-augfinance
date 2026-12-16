@@ -6,7 +6,7 @@
 /* botão no menu lateral */
 .btn-emprestimo {
     position: absolute;
-    bottom: 19rem;
+    top: 14rem;
     left: 50%;
     transform: translateX(-50%);
     width: 90%;
