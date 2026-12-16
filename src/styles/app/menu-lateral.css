@@ -1,7 +1,8 @@
 .menu-lateral {
     min-width: 350px;
     max-width: 350px;
-    min-height: 100vh;   /* fallback */
+    min-height: 100vh;
+    /* fallback */
     min-height: 100dvh;
     padding-bottom: 6rem;
     display: flex;
@@ -100,6 +101,10 @@
 }
 
 .box-avatar {
+    position: absolute;
+    bottom: 8rem;
+    left: 50%;
+    transform: translateX(-50%);
     width: 90%;
     padding: 1rem;
     margin: 0 auto;
@@ -317,7 +322,7 @@
 
 .box-importacao {
     position: absolute;
-    top: 21rem;
+    top: 12rem;
     left: 4rem;
     padding: 0rem 1rem;
     display: flex;
@@ -338,8 +343,6 @@
     max-width: unset;
     width: calc(100% - 2rem);
     margin: 0 1rem;
-    position: static;
-    top: auto;
     padding: 1.1rem;
     border-radius: 20px;
     border: 1px solid var(--color-border-lighter);
@@ -353,14 +356,11 @@
 /* ── Título da seção ── */
 
 .menu-lateral .upload .upload-txt .box-title {
-    position: static;
-    top: auto;
     width: 100%;
     min-height: auto;
     max-height: none;
     display: flex;
     align-items: center;
-    gap: 0.85rem;
 }
 
 .menu-lateral .upload .upload-txt .box-title i {
@@ -372,7 +372,6 @@
     font-size: 17px;
     font-weight: 800;
     color: var(--color-white);
-    margin-left: 0;
     line-height: 1.2;
 }
 
@@ -623,8 +622,8 @@
 }
 
 .menu-lateral .upload .box-priv {
-    position: static;
-    top: auto;
+    position: absolute;
+    bottom: 2rem;
     left: auto;
     width: 100%;
     height: auto;
@@ -634,8 +633,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    margin-top: 0.3rem;
 }
 
 .menu-lateral .upload .box-priv::before {
