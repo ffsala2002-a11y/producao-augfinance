@@ -270,6 +270,11 @@
     background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 100%);
 }
 
+.main-list-cards .relative .sugestoes table #sugestoesBody tr {
+    box-shadow: var(--sombra-03);
+    border-radius: 10px;
+}
+
 .main-list-cards .relative .sugestoes table #sugestoesBody tr td {
     padding: 6px 4px;
     color: var(--color-black);
@@ -278,7 +283,6 @@
     vertical-align: middle;
     background: rgba(255, 255, 255, 1);
     overflow: hidden;
-    box-shadow: var(--sombra-03);
 }
 
 /* Coluna de descrição: alinhada à esquerda e com quebra de linha */
