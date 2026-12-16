@@ -1,0 +1,19 @@
+/* IMPORTADOR — usa os componentes compartilhados; só o que é só desta página */
+#secaoImportar { display: grid; gap: 14px; margin-top: 14px; }
+#secaoImportar[hidden] { display: none; }
+#secaoImportar > .cartao + .cartao { margin-top: 0; }
+
+.importador-loja[hidden] { display: none; }
+.topo-pagina .importador-loja { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .35); color: #fff; }
+
+.loja-verificada {
+  display: flex; align-items: center; gap: 14px; padding: 16px;
+  border: 1px solid rgba(22, 163, 74, .4); border-radius: var(--raio-g); background: var(--sucesso-suave);
+  animation: lojaEntra .35s var(--ease);
+}
+.loja-verificada__icone { font-size: 30px; color: var(--sucesso); }
+.loja-verificada__nome { font-size: 17px; font-weight: 800; color: var(--cinza-900); }
+.loja-verificada__sigla { margin-top: 2px; font-size: 13px; color: var(--cinza-700); }
+@keyframes lojaEntra { from { opacity: 0; transform: translateY(-6px); } }
+
+.cartao--risco { border-color: rgba(209, 0, 45, .35); }

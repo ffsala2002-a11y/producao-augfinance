@@ -1,0 +1,23 @@
+{
+  "name": "AUG FINANCE",
+  "short_name": "AUG FINANCE",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#D1002D",
+  "icons": [
+    {
+      "src": "./src/assets/img/logoaugfinance.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./src/assets/img/logoaugfinance.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

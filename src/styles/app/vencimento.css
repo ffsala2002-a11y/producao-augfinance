@@ -1,0 +1,30 @@
+/* ============================================================
+   VENCIMENTO — chip "Acesso até ..." no menu lateral.
+   ============================================================ */
+.acesso-ate {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin: 0.2rem 1rem 1.3rem;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--texto-suave, #6B6B73);
+    background: rgba(0, 0, 0, .06);
+    border-radius: 999px;
+}
+
+.acesso-ate[hidden] {
+    display: none;
+}
+
+.acesso-ate--alerta {
+    color: #fff;
+    background: var(--marca, #D1002D);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .acesso-ate--alerta { animation: none; }
+}

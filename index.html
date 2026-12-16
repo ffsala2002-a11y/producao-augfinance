@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#D1002D">
+    <meta name="robots" content="noindex, nofollow">
+    <title>AUG FINANCE</title>
+
+    <script>
+        if (window.cordova || location.protocol === 'file:' || location.hostname === 'localhost') {
+            document.documentElement.classList.add('is-apk');
+        }
+    </script>
+
+    <!-- estilos (entrada única: tokens → base → componentes → telas) -->
+    <link rel="stylesheet" href="./src/styles/app.css">
+    <link rel="stylesheet" href="./src/styles/apk.css">
+    <!--<link rel="stylesheet" href="./src/styles/blackfriday.css">-->
+
+    <!-- ícones (versão fixa + SRI) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- fonte da marca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="./src/assets/img/logoaugfinance.png" type="image/png">
+    <link rel="manifest" href="./manifest.json">
+</head>
+
+<body>
+
+    <!-- home -->
+    <div id="home" class="rota active">
+
+        <!-- topo -->
+        <div class="topo">
+
+            <!-- botão lateral -->
+            <div class="btn-lateral">
+
+                <button id="btn-lateral">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+            <div class="box-input">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input required class="campo-input" type="text" id="busca">
+
+                <!-- scanner botão -->
+                <i class="fa-solid fa-barcode btn-scan none" id="btn-scan"></i>
+
+                <!-- busca por voz (some se o navegador não suportar) -->
+                <button type="button" class="btn-voz" id="btn-voz" aria-label="Buscar por voz" aria-pressed="false"
+                    hidden>
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+
+                <label class="label-movie none" for="busca">
+                    Buscar por NCE ou DESCRIÇÃO
+                </label>
+
+                <label id="deleteInput" class="delete-input">
+                    <i class="fa-solid fa-xmark"></i>
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- menu lateral -->
+        <div class="menu-lateral">
+
+            <button id="btnCloseLateral" class="btn-close-lateral">
+                X
+            </button>
+
+            <div class="upload">
+
+                <!-- logo -->
+                <div class="tamb-title">
+
+                    <div class="box-img">
+
+                        <img src="./src/assets/img/logoaugfinance.png" alt="Logo Aug Financeira">
+
+                        <span>
+                            Aug <span>Finance</span>
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- empréstimo de item de outra loja -->
+                <button type="button" id="btnEmprestimo" class="btn-emprestimo">
+                    <i class="fa-solid fa-right-left"></i>
+                    <span>
+                        <strong>Item de outra loja</strong>
+                        <small>Empresta ao carrinho, sem mexer no saldo</small>
+                    </span>
+                </button>
+
+                <!-- validade do acesso (preenchido pelo aviso de vencimento) -->
+                <p class="acesso-ate" id="acessoAte" hidden></p>
+
+                <!-- card loja -->
+                <div class="card-loja">
+
+                    <div class="box-sigla-loja">
+
+                        <i class="fa-solid fa-shop"></i>
+
+                        <div class="sigla-info">
+
+                            <span class="sigla-label">Loja</span>
+
+                            <span id="nomeLoja"></span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- resumo -->
+                    <div class="box-resumo-base">
+
+                        <div class="content-resumo">
+
+                            <p>
+                                <span id="totalProdutos">0</span>
+                                <strong> Produtos disponíveis</strong>
+                            </p>
+
+                            <p class="oculto">
+                                <span id="totalSaldo">0</span>
+                                <strong></strong>
+                            </p>
+
+                            <p class="garantia-saldo">
+                                <span id="totalGarantias">0</span>
+                                <strong> Garantias disponíveis</strong>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- atualização -->
+                <div class="box-importacao">
+
+                    <div class="box-title">
+
+                        <h2 class="title">
+                            Última Atualização:
+                        </h2>
+
+                    </div>
+
+                    <div class="content-resumo">
+
+                        <p>
+                            <span id="dataImportacao">
+                                Carregando...
+                            </span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- importação -->
+                <div class="upload-txt">
+
+                    <div class="box-title">
+
+                        <i class="fa-solid fa-folder-open"></i>
+
+                        <h2 class="title">
+                            Importação Local
+                        </h2>
+
+                    </div>
+
+                    <!-- inputs -->
+                    <div class="box-import">
+
+                        <div class="box-input1">
+
+                            <input type="file" id="fileProdutos" hidden>
+
+                            <label for="fileProdutos">
+                                Importar Produtos
+                            </label>
+
+                        </div>
+
+                        <div class="box-input2">
+
+                            <input type="file" id="fileGarantias" hidden>
+
+                            <label for="fileGarantias">
+                                Importar Garantias
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- botões -->
+                    <div class="box-salvar-limpar">
+
+                        <div class="flex mt-10 buttons">
+
+                            <button class="desativado" id="btnSalvar">
+                                Salvar Base (Botão desativado)
+                            </button>
+
+                            <button class="secondary desativado" id="btnLimparBase">
+                                Limpar Base (Botão desativado)
+                            </button>
+
+                        </div>
+
+                        <p id="msg" class="msg"></p>
+
+                    </div>
+
+                </div>
+
+                <!-- avatar -->
+                <div class="box-avatar">
+
+                    <i class="fa-solid fa-circle-user"></i>
+
+                    <button class="sair-conta" id="btnLogout">
+                        Sair da conta
+                    </button>
+
+                </div>
+
+                <!-- copyright -->
+                <div class="box-priv">
+
+                    <p class="priv">
+                        ©2026augfinance — Todos os direitos reservados.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- fundo -->
+        <div class="fundo"></div>
+
+        <!-- Main list Cards -->
+        <div class="main-list-cards">
+
+            <!-- busca -->
+            <div class="relative">
+
+                <!-- scanner -->
+                <div id="scannerOverlay" class="scanner-overlay">
+
+                    <div class="scanner-box">
+
+                        <!-- scanner header -->
+                        <div class="scanner-header">
+
+                            <span class="titlle-scan">
+                                Leitor de código de barras
+                            </span>
+
+                            <div class="scanner-acoes">
+
+                                <button type="button" id="btnLanterna" aria-label="Lanterna" hidden>
+                                    <i class="fa-solid fa-bolt"></i>
+                                </button>
+
+                                <button type="button" class="fechar-scan" id="fecharScanner" aria-label="Fechar">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- scanner area -->
+                        <div class="scanner-area" id="scannerArea">
+
+                            <div id="scanner-container"></div>
+
+                            <div class="scanner-mira">
+                                <i></i><i></i><i></i><i></i>
+                                <div class="laser"></div>
+                            </div>
+
+                            <div class="scanner-dica">Posicione o código dentro da moldura</div>
+
+                        </div>
+
+                        <!-- scanner info -->
+                        <div class="scanner-info">
+
+                            <div class="box-item-scan">
+                                Itens adicionados
+                                <strong id="contadorLeitura">0</strong>
+                            </div>
+
+                            <div id="ultimoProduto" class="ultimo-produto"></div>
+
+                            <button type="button" class="btn-concluir-scan" id="concluirScanner">
+                                Concluir
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- sugestões -->
+                <div id="sugestoes" class="sugestoes">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>IMG</th>
+                                <th>NCE</th>
+                                <th>Descrição</th>
+                                <th>Preço</th>
+                                <th>Saldo</th>
+                                <th>Carrinho</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="sugestoesBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- lista -->
+            <div class="box-list">
+
+                <div id="lista"></div>
+
+            </div>
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+    <!-- financiamento -->
+    <div id="financ" class="rota">
+
+        <div class="box-financ">
+
+            <!-- total -->
+            <div class="financ-total-card">
+
+                <span class="financ-total-label">
+                    Total/Avista
+                </span>
+
+                <strong class="financ-total-valor" id="financTotalValor">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+            <!-- inputs -->
+            <div class="financ-inputs">
+
+                <div class="financ-input-group">
+
+                    <label for="entrada">
+                        Valor de Entrada
+                    </label>
+
+                    <input type="text" id="entrada" value="R$ 0,00" placeholder="R$ 0,00">
+
+                </div>
+
+                <div class="financ-input-group">
+
+                    <label for="entradaPct">
+                        Entrada %
+                    </label>
+
+                    <input type="number" id="entradaPct" inputmode="decimal" min="0" max="100" step="0.01"
+                        placeholder="0">
+
+                </div>
+
+                <div class="financ-input-group">
+
+                    <label for="taxa">
+                        Juros (a.m.)
+                    </label>
+
+                    <input type="number" id="taxa" value="9.9" step="0.01" placeholder="0.00">
+
+                </div>
+
+            </div>
+
+            <!-- checkboxes -->
+            <div class="financ-checks">
+
+                <label class="financ-check-label">
+
+                    <input type="checkbox" id="semJuros3x">
+
+                    <span class="financ-check-box"></span>
+
+                    <span>
+                        Até 3x sem juros
+                    </span>
+
+                </label>
+
+                <label class="financ-check-label">
+
+                    <input type="checkbox" id="parc18x">
+
+                    <span class="financ-check-box"></span>
+
+                    <span>
+                        Mostrar até 18x
+                    </span>
+
+                </label>
+
+            </div>
+
+            <!-- parcelas -->
+            <div class="financ-parcelas-lista" id="financParcelasList">
+
+                <!-- JS renderiza aqui -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- cartão de crédito -->
+    <div id="cartao" class="rota">
+
+        <div class="box-cartao">
+
+            <!-- cabeçalho -->
+            <div class="cartao-header">
+
+                <div class="cartao-header-info">
+
+                    <span class="cartao-icon">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </span>
+
+                    <div>
+                        <h2 class="cartao-titulo">Cartão de Crédito</h2>
+                        <p class="cartao-sub">Simulação de parcelamento</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- total -->
+            <div class="cartao-total-wrap">
+
+                <span class="cartao-total-label">Valor Total</span>
+
+                <strong class="cartao-total-valor" id="cartaoTotalValor">
+                    R$ 0,00
+                </strong>
+
+                <div class="cartao-taxa-info">
+                    <span class="cartao-taxa-badge sem-juros">1x–6x sem juros</span>
+                    <span class="cartao-taxa-badge com-juros">7x–12x 2,94% a.m.</span>
+                </div>
+
+            </div>
+
+            <!-- parcelas -->
+            <div class="cartao-parcelas-header">
+                <span>Opções de Parcelamento</span>
+            </div>
+
+            <div class="cartao-parcelas-lista" id="cartaoParcelasList">
+
+                <!-- JS renderiza aqui -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- barra inferior: data-rota = id da seção que o botão abre -->
+    <nav class="bottom-bar" aria-label="Navegação principal">
+
+        <div class="box-btn">
+
+            <button type="button" class="btn active" data-rota="home" aria-current="page">
+                <i class="fa-solid fa-box"></i>
+                <span></span>
+            </button>
+
+            <button type="button" class="btn" data-rota="financ">
+                <i class="fa-solid fa-calculator"></i>
+                <span></span>
+            </button>
+
+            <button type="button" class="btn" data-rota="cartao">
+                <i class="fa-solid fa-credit-card"></i>
+                <span></span>
+            </button>
+
+            <!-- Enviar: não troca de seção, só abre o modal (features/compartilhar) -->
+            <button type="button" class="btn btn-acao" id="btnCompartilharFinanc">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span></span>
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- galeria de fotos (tela cheia) -->
+    <div id="modalCarrossel">
+
+        <!-- TOPO -->
+        <div class="carrossel-topo">
+            <div class="carrossel-brand">AUG FINANCE</div>
+            <div class="carrossel-produto-nome" id="carrosselNome"></div>
+        </div>
+
+        <!-- ÁREA DAS IMAGENS -->
+        <div class="carrossel-area">
+            <div class="carrossel-container">
+                <div id="carrosselTrack"></div>
+            </div>
+            <!-- CONTADOR -->
+            <div class="carrossel-contador" id="carrosselContador">1 / 1</div>
+            <!-- SETAS -->
+            <button class="carrossel-seta carrossel-seta-esq" id="setaEsq">‹</button>
+            <button class="carrossel-seta carrossel-seta-dir" id="setaDir">›</button>
+        </div>
+
+        <!-- INDICADORES + FECHAR --->
+        <div class="carrossel-rodape">
+            <div id="indicadores" class="indicadores-galeria"></div>
+            <button id="fecharModal" class="carrossel-fechar">✕ Fechar</button>
+        </div>
+
+    </div>
+
+
+
+    <!-- MODAL FICHA TÉCNICA IA -->
+    <div id="modalFichaTecnicaIA" class="ia-modal" aria-hidden="true" hidden>
+        <div class="ia-modal-backdrop" data-ia-close></div>
+
+        <section class="ia-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="iaFichaTitulo">
+            <header class="ia-modal-header">
+                <div class="ia-modal-brand">
+                    <span class="ia-brand-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                    <div>
+                        <span class="ia-eyebrow">INTELIGÊNCIA ARTIFICIAL</span>
+                        <h2 id="iaFichaTitulo">Ficha técnica</h2>
+                    </div>
+                </div>
+                <button type="button" class="ia-close" id="fecharFichaTecnicaIA" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </header>
+
+            <div id="iaFichaLoading" class="ia-state ia-loading">
+                <div class="ia-orbit"><i class="fa-solid fa-sparkles"></i></div>
+                <h3>Montando a ficha técnica...</h3>
+                <p>A IA está organizando as informações do produto.</p>
+                <div class="ia-progress"><span></span></div>
+            </div>
+
+            <div id="iaFichaErro" class="ia-state ia-error" hidden>
+                <div class="ia-state-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <h3>Não foi possível gerar a ficha</h3>
+                <p id="iaFichaErroTexto">Tente novamente em alguns instantes.</p>
+                <button type="button" class="ia-retry" id="iaFichaTentarNovamente">
+                    <i class="fa-solid fa-rotate-right"></i> Tentar novamente
+                </button>
+            </div>
+
+            <div id="iaFichaConteudo" class="ia-content" hidden>
+                <div class="ia-product-hero">
+                    <div class="ia-product-image-wrap">
+                        <img id="iaFichaImagem" class="ia-product-image" alt="">
+                    </div>
+                    <div class="ia-product-main">
+                        <div class="ia-badges" id="iaFichaBadges"></div>
+                        <h3 id="iaFichaProduto"></h3>
+                        <p id="iaFichaResumo"></p>
+                        <div class="ia-meta" id="iaFichaMeta"></div>
+                    </div>
+                </div>
+
+                <div class="ia-section">
+                    <div class="ia-section-title"><i class="fa-solid fa-bolt"></i><span>Principais
+                            características</span></div>
+                    <div class="ia-highlights" id="iaFichaDestaques"></div>
+                </div>
+
+                <div class="ia-section">
+                    <div class="ia-section-title"><i class="fa-solid fa-microchip"></i><span>Especificações
+                            técnicas</span></div>
+                    <div class="ia-spec-grid" id="iaFichaSpecs"></div>
+                </div>
+
+                <div class="ia-columns">
+                    <div class="ia-section">
+                        <div class="ia-section-title"><i class="fa-solid fa-box-open"></i><span>Conteúdo da
+                                embalagem</span></div>
+                        <ul class="ia-list" id="iaFichaConteudoEmbalagem"></ul>
+                    </div>
+                    <div class="ia-section">
+                        <div class="ia-section-title"><i class="fa-solid fa-circle-check"></i><span>Compatibilidade /
+                                uso</span></div>
+                        <ul class="ia-list" id="iaFichaCompatibilidade"></ul>
+                    </div>
+                </div>
+
+                <div class="ia-columns">
+                    <div class="ia-section ia-note-section">
+                        <div class="ia-section-title"><i class="fa-solid fa-shield-halved"></i><span>Observações</span>
+                        </div>
+                        <ul class="ia-list" id="iaFichaObservacoes"></ul>
+                    </div>
+                    <div class="ia-section ia-note-section">
+                        <div class="ia-section-title"><i class="fa-solid fa-circle-info"></i><span>Confiabilidade</span>
+                        </div>
+                        <p class="ia-confianca" id="iaFichaConfianca"></p>
+                    </div>
+                </div>
+
+                <div class="ia-section ia-sources-section">
+                    <div class="ia-section-title"><i class="fa-solid fa-book-open"></i><span>Fontes consultadas</span>
+                    </div>
+                    <div class="ia-fontes" id="iaFichaFontes"></div>
+                </div>
+
+                <div class="ia-disclaimer">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Ficha montada por IA usando a descrição do produto, a base técnica cadastrada e, quando
+                        necessário, pesquisa do fabricante. Confirme dados críticos na documentação oficial.</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- abertura: some quando a base carregar (ver ui/conexao.js) -->
+    <div id="fundo-spiner" class="fundo-spiner" role="status" aria-live="polite">
+
+        <div class="splash">
+
+            <div class="splash__logo">
+                <span class="splash__anel"></span>
+                <span class="splash__anel splash__anel--2"></span>
+                <div class="splash__selo">
+                    <img src="./src/assets/img/logoaugfinance.png" alt="AUG Finance">
+                </div>
+            </div>
+
+            <div class="splash__marca">AUG <span>Finance</span></div>
+
+            <div class="splash__barra"><i></i></div>
+
+            <p class="splash__status" id="splashStatus">Carregando sua base...</p>
+
+        </div>
+
+    </div>
+
+</body>
+
+<!-- leitor de código de barras (fallback do scanner; versão fixa) -->
+<script src="https://unpkg.com/quagga@0.12.1/dist/quagga.min.js" defer></script>
+
+<!-- aplicativo -->
+<script type="module" src="./src/app.js"></script>
+
+</html>

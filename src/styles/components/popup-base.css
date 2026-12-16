@@ -1,0 +1,239 @@
+/* POPUP BASE ATUALIZADA */
+.popup-base {
+    position: fixed;
+    inset: 0;
+    z-index: 2147482000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(8, 8, 10, .68);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity .25s;
+}
+
+.popup-base.mostrar {
+    opacity: 1;
+}
+
+.popup-base__caixa {
+    width: min(100%, 360px);
+    overflow: hidden;
+    text-align: center;
+    background: var(--superficie);
+    color: var(--texto);
+    border-radius: 26px;
+    transform: translateY(24px) scale(.94);
+    transition: transform .4s var(--ease);
+}
+
+.popup-base.mostrar .popup-base__caixa {
+    transform: none;
+}
+
+.popup-base__topo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 120px;
+    overflow: hidden;
+    background: var(--grad-marca);
+}
+
+.popup-base__topo::before,
+.popup-base__topo::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .12);
+}
+
+.popup-base__topo::before {
+    width: 190px;
+    height: 190px;
+    left: -60px;
+    top: -90px;
+}
+
+.popup-base__topo::after {
+    width: 140px;
+    height: 140px;
+    right: -40px;
+    bottom: -80px;
+}
+
+.popup-base__selo {
+    position: relative;
+    z-index: 1;
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 28px;
+    color: var(--marca);
+    background: #fff;
+    animation: popup-base-pop .6s .15s var(--ease) both;
+}
+
+.popup-base__selo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .8);
+    animation: popup-base-onda 1.8s .5s ease-out infinite;
+}
+
+.popup-base__selo i {
+    animation: popup-base-desce 1.6s .6s ease-in-out infinite;
+}
+
+.popup-base__corpo {
+    padding: 20px 20px 22px;
+}
+
+.popup-base__titulo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.2px;
+}
+
+.popup-base__texto {
+    margin: 6px 0 18px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--texto-suave);
+}
+
+.popup-base__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.popup-base__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 14px 8px 12px;
+    background: var(--superficie-2);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-m);
+    animation: popup-base-entra .4s var(--ease) both;
+}
+
+.popup-base__stat:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.popup-base__stat>i {
+    font-size: 16px;
+    color: var(--marca);
+    margin-bottom: 4px;
+}
+
+.popup-base__num {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.popup-base__rotulo {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+.popup-base__dif {
+    margin-top: 6px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: var(--raio-pill);
+}
+
+.popup-base__dif.sobe {
+    color: var(--sucesso);
+    background: var(--sucesso-suave);
+}
+
+.popup-base__dif.desce {
+    color: var(--marca);
+    background: var(--marca-suave);
+}
+
+.popup-base__dif.igual {
+    color: var(--texto-suave);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+}
+
+.popup-base__data {
+    margin: 16px 0 18px;
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+
+.popup-base__botao {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: var(--raio-m);
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--grad-marca);
+    cursor: pointer;
+    transition: transform var(--rapido);
+}
+
+.popup-base__botao:active {
+    transform: scale(.97);
+}
+
+@keyframes popup-base-pop {
+    from {
+        transform: scale(.3);
+        opacity: 0;
+    }
+}
+
+@keyframes popup-base-onda {
+    to {
+        transform: scale(1.7);
+        opacity: 0;
+    }
+}
+
+@keyframes popup-base-desce {
+
+    0%,
+    100% {
+        transform: translateY(-2px);
+    }
+
+    50% {
+        transform: translateY(3px);
+    }
+}
+
+@keyframes popup-base-entra {
+    from {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .popup-base__selo,
+    .popup-base__selo::before,
+    .popup-base__selo i,
+    .popup-base__stat {
+        animation: none;
+    }
+}

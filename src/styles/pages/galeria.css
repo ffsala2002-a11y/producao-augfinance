@@ -1,0 +1,41 @@
+/* GALERIA — tela cheia escura */
+.pagina-galeria { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.pagina-galeria [hidden] { display: none !important; }
+
+.galeria-topo { position: static; flex: none; }
+.galeria-desc { display: block; max-width: 62vw; margin-top: 3px; font-size: 12.5px; color: rgba(255, 255, 255, .85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.galeria-palco { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.galeria-trilho { display: flex; height: 100%; will-change: transform; }
+.galeria-slide { flex: none; width: 100%; height: 100%; display: grid; place-items: center; padding: 16px; }
+.galeria-slide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--raio-m); box-shadow: 0 10px 34px rgba(0, 0, 0, .55); }
+.galeria-slide.quebrada img { visibility: hidden; }
+
+.galeria-contador {
+  position: absolute; top: 12px; right: 12px; padding: 4px 11px; border-radius: var(--raio-pill);
+  background: rgba(0, 0, 0, .6); font-size: 12px; font-weight: 700; color: #fff;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+
+.galeria-seta {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 42px; height: 42px; display: grid; place-items: center; border: none; border-radius: 50%;
+  background: rgba(255, 255, 255, .14); color: #fff; font-size: 16px;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.galeria-seta:active { background: rgba(255, 255, 255, .3); }
+.galeria-seta--esq { left: 10px; }
+.galeria-seta--dir { right: 10px; }
+
+.galeria-pontos { flex: none; display: flex; justify-content: center; gap: 6px; padding: 14px; }
+.galeria-ponto { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .3); transition: all .2s; }
+.galeria-ponto.ativo { width: 22px; border-radius: 4px; background: var(--marca-clara); }
+
+.galeria-rodape { flex: none; padding: 4px 16px calc(14px + env(safe-area-inset-bottom, 0px)); }
+
+.galeria-estado {
+  position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px;
+  padding: 0 32px; text-align: center; color: var(--texto-suave); font-size: 14px;
+}
+.galeria-estado__logo { width: 72px; height: 72px; border-radius: 18px; }
+.galeria-estado__icone { font-size: 54px; color: var(--marca-clara); opacity: .85; }

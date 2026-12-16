@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>AUG — Login</title>
+
+  <link rel="stylesheet" href="../../src/styles/paginas.css">
+  <link rel="stylesheet" href="../../src/styles/pages/login.css">
+  <!--<link rel="stylesheet" href="../../src/styles/blackfriday.css">-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa+One&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../src/assets/img/logoaugfinance.png" type="image/png">
+</head>
+
+<body class="pagina pagina-login">
+
+  <main class="login">
+
+    <header class="login__marca">
+      <img class="login__logo" src="../../src/assets/img/logoaugfinance.png" alt="AUG Finance">
+      <h1 class="login__titulo">AUG <em>FINANCE</em></h1>
+      <p class="login__sub">Acesse sua conta agora!</p>
+    </header>
+
+    <form id="formLogin" class="cartao login__cartao" data-tema="escuro" novalidate>
+
+      <div class="grupo-campos">
+
+        <div class="campo">
+          <label for="nomeUsuario">Seu nome</label>
+          <input type="text" id="nomeUsuario" autocomplete="name" maxlength="80" placeholder="Digite seu nome" required>
+        </div>
+
+        <div class="campo">
+          <label for="siglaLoja">Sigla da loja</label>
+          <input type="text" id="siglaLoja" autocomplete="off" autocapitalize="characters" maxlength="10"
+            placeholder="Ex.: AUG" required>
+          <span class="campo__ajuda" id="erroSigla" role="alert"></span>
+        </div>
+
+        <div class="campo campo--icone">
+          <label for="senhaLogin">Senha da loja</label>
+          <input type="password" id="senhaLogin" autocomplete="current-password" maxlength="100"
+            placeholder="Senha da loja" required>
+          <button type="button" class="campo__acao" id="verSenha" aria-label="Mostrar senha">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+
+        <div class="campo">
+          <label for="tokenAcesso">Token de acesso</label>
+          <input type="text" id="tokenAcesso" autocomplete="off" autocapitalize="characters" spellcheck="false"
+            maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+        </div>
+
+      </div>
+
+      <p id="erroLogin" class="login__erro" role="alert" aria-live="polite"></p>
+
+      <button type="submit" id="btnEntrar" class="botao botao--primario botao--bloco">
+        <i class="fa-solid fa-right-to-bracket"></i> Entrar
+      </button>
+
+    </form>
+
+    <a id="linkToken" class="login__token" href="#" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-whatsapp"></i> Ainda não tem token? Peça pelo WhatsApp
+    </a>
+
+  </main>
+
+  <footer class="rodape-pagina">©2026 AUG Finance — Todos os direitos reservados</footer>
+
+  <div id="carregando" class="carregando-tela" hidden>
+    <div class="carregando-anel"></div>
+    <span>Entrando…</span>
+  </div>
+
+  <script type="module" src="../../src/pages/login.js"></script>
+</body>
+
+</html>

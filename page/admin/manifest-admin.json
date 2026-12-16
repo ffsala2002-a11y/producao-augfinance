@@ -1,0 +1,12 @@
+{
+  "name": "AUG ADMIN",
+  "short_name": "Admin",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E0E10",
+  "theme_color": "#D1002D",
+  "icons": [
+    { "src": "../../src/assets/img/admin.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

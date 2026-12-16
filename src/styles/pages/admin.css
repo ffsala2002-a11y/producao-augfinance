@@ -1,0 +1,317 @@
+/* ADMIN — painel escuro (data-tema="escuro" no <body>) */
+.pagina-admin {
+  padding-bottom: 92px;
+}
+
+.pagina-admin[hidden],
+#telaAdmin[hidden],
+#telaLoginAdmin[hidden] {
+  display: none;
+}
+
+/* ---------- Login ---------- */
+.admin-login {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: calc(56px + env(safe-area-inset-top, 0px)) 20px 24px;
+}
+
+.admin-login__marca {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.admin-login__logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  box-shadow: var(--sombra-marca);
+}
+
+.admin-login__marca h1 {
+  margin-top: 14px;
+  font-family: var(--fonte-marca);
+  font-size: 34px;
+  letter-spacing: 1.5px;
+  font-weight: 400;
+}
+
+.admin-login__marca h1 em {
+  font-style: normal;
+  color: var(--marca-clara);
+}
+
+.admin-login__marca p {
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* ---------- Topo ---------- */
+.admin-sair {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  border-color: rgba(255, 255, 255, .3);
+}
+
+.admin-conteudo {
+  padding-top: 22px;
+}
+
+/* ---------- Painéis ---------- */
+.painel {
+  display: none;
+}
+
+.painel.ativo {
+  display: block;
+  animation: painelEntra .3s var(--ease);
+}
+
+@keyframes painelEntra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.vazio {
+  padding: 14px 0;
+  font-size: 14px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* ---------- Resumo ---------- */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.resumo__item {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 16px 8px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
+  background: var(--superficie);
+}
+
+.resumo__item strong {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--texto);
+}
+
+.resumo__item span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.resumo__item:first-child strong {
+  color: var(--marca-clara);
+}
+
+/* ---------- Lojas ---------- */
+.lojas-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.loja-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
+  background: var(--superficie);
+}
+
+.loja-sigla {
+  flex: none;
+  min-width: 54px;
+  padding: 10px 8px;
+  text-align: center;
+  border-radius: var(--raio-s);
+  background: var(--grad-marca);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+.loja-dados {
+  flex: 1;
+  min-width: 0;
+}
+
+.loja-nome {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loja-sub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--texto-suave);
+}
+
+/* ---------- Tokens ---------- */
+.token-gerado {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1.5px dashed var(--sucesso);
+  border-radius: var(--raio-m);
+  background: var(--sucesso-suave);
+}
+
+.token-gerado[hidden] {
+  display: none;
+}
+
+.token-gerado__rotulo {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--sucesso);
+}
+
+.token-gerado__valor {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  word-break: break-all;
+  user-select: all;
+}
+
+.tokens-lista {
+  display: grid;
+  gap: 12px;
+}
+
+.token-card {
+  padding: 14px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
+  background: var(--superficie-2);
+}
+
+.token-card.inativo {
+  opacity: .6;
+}
+
+.token-card__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.token-card__quem {
+  min-width: 0;
+}
+
+.token-card__nome {
+  font-weight: 700;
+}
+
+.token-card__codigo {
+  margin-top: 3px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  letter-spacing: 1px;
+  color: var(--marca-clara);
+  word-break: break-all;
+}
+
+.token-card__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 12px 0;
+  font-size: 12.5px;
+  color: var(--texto-suave);
+}
+
+.token-card__info i {
+  margin-right: 4px;
+}
+
+.token-card__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Zona de risco ---------- */
+.cartao--risco {
+  border-color: rgba(209, 0, 45, .4);
+}
+
+.cartao--risco .cartao__titulo i {
+  color: var(--marca-clara);
+}
+
+/* ---------- Navegação inferior ---------- */
+.admin-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-navbar);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(20, 20, 24, .94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid var(--marca);
+  border-radius: 22px 22px 0 0;
+}
+
+.admin-nav__btn {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  border: none;
+  border-radius: var(--raio-m);
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: 11px;
+  font-weight: 700;
+  transition: color var(--rapido), background var(--rapido);
+}
+
+.admin-nav__btn i {
+  font-size: 19px;
+}
+
+.admin-nav__btn.ativo {
+  color: #fff;
+  background: var(--grad-marca);
+  box-shadow: var(--sombra-marca);
+}
+
+.admin-nav__btn--risco:not(.ativo) {
+  color: var(--marca-clara);
+}

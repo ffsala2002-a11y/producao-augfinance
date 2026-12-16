@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>AUG — Importador</title>
+
+  <link rel="stylesheet" href="../../src/styles/paginas.css">
+  <link rel="stylesheet" href="../../src/styles/pages/importador.css">
+  <!--<link rel="stylesheet" href="../../src/styles/blackfriday.css">-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa+One&display=swap" rel="stylesheet">
+  <link rel="manifest" href="./manifest-importador.json">
+  <link rel="icon" href="../../src/assets/img/importador.png" type="image/png">
+</head>
+
+<body class="pagina pagina-importador">
+
+  <header class="topo-pagina">
+    <div class="marca">
+      <img class="marca__logo" src="../../src/assets/img/logoaugfinance.png" alt="">
+      <div>
+        <span class="marca__nome">AUG <em>IMPORTADOR</em></span>
+        <span class="marca__sub">Base de produtos</span>
+      </div>
+    </div>
+    <span class="selo selo--sucesso importador-loja" id="topoBadge" hidden></span>
+  </header>
+
+  <main class="conteudo-pagina">
+
+    <!-- 1) Verificar loja -->
+    <form class="cartao" id="formVerificar" novalidate>
+      <div class="cartao__titulo"><i class="fa-solid fa-store"></i> Verificar loja</div>
+      <div class="grupo-campos">
+        <div class="campo">
+          <label for="inputSigla">Sigla da loja</label>
+          <input type="text" id="inputSigla" maxlength="10" autocomplete="off" autocapitalize="characters" placeholder="Ex.: AUG">
+        </div>
+        <div class="campo campo--icone">
+          <label for="inputSenha">Senha da loja</label>
+          <input type="password" id="inputSenha" maxlength="100" autocomplete="off" placeholder="Senha da loja">
+          <button type="button" class="campo__acao" id="verSenha" aria-label="Mostrar senha"><i class="fa-solid fa-eye"></i></button>
+        </div>
+        <button type="submit" class="botao botao--escuro botao--bloco" id="btnVerificar">
+          <i class="fa-solid fa-shield-halved"></i> Verificar loja
+        </button>
+      </div>
+      <p class="status" id="statusVerificar" role="status"></p>
+    </form>
+
+    <!-- 2) Loja verificada -->
+    <div id="secaoImportar" hidden>
+
+      <div class="loja-verificada">
+        <div class="loja-verificada__icone"><i class="fa-solid fa-circle-check"></i></div>
+        <div>
+          <div class="loja-verificada__nome" id="lojaInfoNome"></div>
+          <div class="loja-verificada__sigla" id="lojaInfoSigla"></div>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <div class="cartao__titulo"><i class="fa-solid fa-cloud-arrow-up"></i> Enviar arquivos</div>
+
+        <div class="upload-grupo">
+          <label class="upload">
+            <input type="file" id="fileProd" accept=".txt,text/plain">
+            <span class="upload__icone"><i class="fa-solid fa-boxes-stacked"></i></span>
+            <span class="upload__texto">
+              <span class="upload__titulo">Produtos (.txt)</span>
+              <span class="upload__nome" data-padrao="Toque para escolher">Toque para escolher</span>
+            </span>
+          </label>
+          <label class="upload">
+            <input type="file" id="fileGar" accept=".txt,text/plain">
+            <span class="upload__icone"><i class="fa-solid fa-shield-halved"></i></span>
+            <span class="upload__texto">
+              <span class="upload__titulo">Garantias (.txt)</span>
+              <span class="upload__nome" data-padrao="Toque para escolher">Toque para escolher</span>
+            </span>
+          </label>
+        </div>
+
+        <button type="button" class="botao botao--primario botao--bloco" id="btnImportar" disabled>
+          <i class="fa-solid fa-cloud-arrow-up"></i> Importar para a nuvem
+        </button>
+        <p class="status" id="statusImportar" role="status"></p>
+      </div>
+
+      <div class="cartao cartao--risco">
+        <div class="cartao__titulo"><i class="fa-solid fa-trash-can"></i> Apagar banco</div>
+        <p class="cartao__texto">Remove todos os produtos e garantias desta loja do banco de dados.</p>
+        <button type="button" class="botao botao--perigo botao--bloco" id="btnApagar">
+          <i class="fa-solid fa-trash"></i> Apagar banco desta loja
+        </button>
+        <p class="status" id="statusApagar" role="status"></p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="rodape-pagina">©2026 AUG Financeira</footer>
+
+  <script type="module" src="../../src/pages/importador.js"></script>
+</body>
+
+</html>

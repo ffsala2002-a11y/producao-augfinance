@@ -1,0 +1,87 @@
+/* CONFIRMAR — janela de confirmação */
+.confirmar {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.confirmar.mostrar {
+  opacity: 1;
+}
+
+.confirmar__caixa {
+  width: min(100%, 380px);
+  padding: 24px;
+  text-align: center;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  transform: translateY(14px) scale(.97);
+  transition: transform .25s var(--ease);
+}
+
+.confirmar.mostrar .confirmar__caixa {
+  transform: none;
+}
+
+.confirmar__icone {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 22px;
+  background: var(--aviso-suave);
+  color: var(--aviso);
+}
+
+.confirmar__icone.perigo {
+  background: var(--perigo-suave);
+  color: var(--marca-clara);
+}
+
+.confirmar__titulo {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.confirmar__texto {
+  margin: 8px 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.confirmar__campo {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 16px;
+  padding: 0 14px;
+  text-align: center;
+  font-size: 16px;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio-m);
+  background: var(--superficie-2);
+  color: var(--texto);
+}
+
+.confirmar__campo:focus {
+  outline: none;
+  border-color: var(--marca);
+}
+
+.confirmar__acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}

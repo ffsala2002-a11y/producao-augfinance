@@ -1,0 +1,260 @@
+/*===============================
+ESTOU ORGANIZANDO ESSE CSS
+================================*/
+
+
+/* =====================================================
+   ROTA CARTÃO — seção do navbar bottom
+   ===================================================== */
+
+/* a rota usa bloco normal (o .rota.active padrão é flex) e rola sozinha */
+#cartao.rota.active {
+  display: block;
+}
+
+.box-cartao {
+  width: 100%;
+  min-height: 100%;
+  padding: 12px 0 130px;
+  /* espaço p/ a bottom bar (100px) */
+  background: #F2F4F8;
+}
+
+/* ===== HEADER ===== */
+.cartao-header {
+  width: 101%;
+  margin-top: -0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  /*border-radius: 0 0 30px 30px;*/
+  background: var(--gradient-primary);
+}
+
+.cartao-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cartao-icon {
+  font-size: 28px;
+  width: 44px;
+  height: 44px;
+  background: #F3F4F6;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cartao-titulo {
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--branco);
+}
+
+.cartao-sub {
+  font-size: 11px;
+  color: #9CA3AF;
+  font-weight: 400;
+}
+
+/* ===== TOTAL ===== */
+.cartao-total-wrap {
+  margin: 12px;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  background: var(--gradient-primary);
+}
+
+.cartao-total-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.cartao-total-valor {
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.cartao-taxa-info {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cartao-taxa-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.cartao-taxa-badge.sem-juros {
+  background: rgba(215, 255, 235, 0.89);
+  color: #4caf7d;
+  border: 1px solid rgba(76, 175, 125, 0.3);
+}
+
+.cartao-taxa-badge.com-juros {
+  background: rgba(50, 50, 50, 1);
+  color: #FFFFFF;
+  border: 1px solid rgba(221, 0, 0, 0.25);
+}
+
+/* ===== HEADER PARCELAS ===== */
+.cartao-parcelas-header {
+  margin: 0 12px;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  background: var(--gradient-primary);
+}
+
+/* ===== LISTA PARCELAS ===== */
+.cartao-parcelas-lista {
+  margin: 0 12px;
+  background: #FFFFFF;
+  border-radius: 16px;
+}
+
+/* ===== ITEM ===== */
+.cartao-parcela-item {
+  padding: 14px 16px;
+  border-bottom: 1px solid #F3F4F6;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+
+.cartao-parcela-item:last-child {
+  border-bottom: none;
+}
+
+.cartao-parcela-item:active {
+  background: #F9FAFB;
+}
+
+.cartao-parcela-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Círculo Nx */
+.cartao-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.cartao-num.sem-juros {
+  background: #16A34A;
+}
+
+.cartao-num.com-juros {
+  background: var(--gradient-primary);
+}
+
+.cartao-parcela-valores {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cartao-parcela-valor {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111;
+}
+
+.cartao-parcela-sub {
+  font-size: 11px;
+  color: #9CA3AF;
+}
+
+.cartao-parcela-direita {
+  text-align: right;
+}
+
+.cartao-parcela-total {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+  display: block;
+}
+
+.cartao-parcela-juros-tag {
+  font-size: 11px;
+  font-weight: 600;
+  display: block;
+}
+
+.cartao-parcela-juros-tag.sem {
+  color: #16A34A;
+}
+
+.cartao-parcela-juros-tag.com {
+  color: #DD0000;
+}
+
+/* ===== DETALHE EXPANDIDO ===== */
+.cartao-detalhe {
+  display: none;
+  margin-top: 10px;
+  background: #F9FAFB;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.8;
+  border: 1px solid #F3F4F6;
+}
+
+.cartao-detalhe.ativo {
+  display: block;
+}
+
+.cartao-detalhe strong {
+  color: #DD0000;
+}
+
+.text-info {
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.5;
+}

@@ -1,0 +1,61 @@
+*, *::before, *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+[hidden] { display: none !important; }
+
+body, button, input, select, textarea {
+    font-family: var(--fonte);
+}
+
+button { cursor: pointer; }
+
+:focus-visible { outline: none;}
+
+:root {
+
+    /* Cores base */
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+    --color-brand-blue: var(--marca);
+    --color-text-muted: #9CA3AF;
+    --color-text-dark: #374151;
+    --color-border-light: #E5E7EB;
+    --color-border-lighter: #EFEFEF;
+    --color-bg-near-black: #050505;
+    --color-bg-light-gray: #EBEBEB;
+    --color-charcoal: #000000;
+    --color-black-soft: #0d0d0d;
+    --color-red: var(--marca);
+    --color-red-alt: var(--marca);
+    --color-green-success: var(--sucesso);
+    --color-green-border: #B3E5C0;
+
+
+    /* Gradiente e sombras reutilizados no app */
+    /* --gradient-primary: conic-gradient(from 120deg at 50% 50%, rgb(255, 0, 55) 0%, rgb(244, 45, 88) 100%); */
+    --gradient-primary: linear-gradient(90deg, var(--marca) 0%, var(--marca) 100%);
+    --gradient-secondary: linear-gradient(90deg, var(--marca-2) 0%, var(--marca-2) 100%);
+
+
+    /* Tokens da tela de loading (spiner) */
+    --blur-fundo: blur(5px);
+    --bg-fundo: var(--color-white);
+    --bg-card-spiner: #F9FFF900;
+    --color-border-spiner: #A2A2A2;
+    --color-border-top-spiner: #BF0000;
+    --color-title-spiner: var(--color-white);
+    --color-border-card-spiner: #D1D1D100;
+    --anim-spiner-move: spinerMove 0.5s linear infinite;
+
+
+    /* Tema claro/escuro do popup */
+    --theme-bg: var(--color-white);
+    --theme-text: #222;
+
+    --bg-black: linear-gradient(90deg, #860000 0%, #8a0000 100%);
+}

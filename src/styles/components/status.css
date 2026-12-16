@@ -1,0 +1,55 @@
+/* MENSAGEM DE STATUS (abaixo dos botões) — .status[data-tipo=sucesso|erro|info] */
+.status {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--raio-m);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid var(--borda);
+  background: var(--superficie-2);
+  color: var(--texto);
+}
+
+.status.mostrar {
+  display: block;
+  animation: statusEntra .25s var(--ease);
+}
+
+.status[data-tipo="sucesso"] {
+  background: var(--sucesso-suave);
+  border-color: rgba(22, 163, 74, .4);
+  color: var(--sucesso);
+}
+
+.status[data-tipo="erro"] {
+  background: var(--perigo-suave);
+  border-color: rgba(209, 0, 45, .4);
+  color: var(--marca);
+}
+
+.status[data-tipo="info"] {
+  background: var(--info-suave);
+  border-color: rgba(0, 104, 189, .4);
+  color: var(--info);
+}
+
+[data-tema="escuro"] .status[data-tipo="sucesso"] {
+  color: #4ADE80;
+}
+
+[data-tema="escuro"] .status[data-tipo="erro"] {
+  color: var(--marca-clara);
+}
+
+[data-tema="escuro"] .status[data-tipo="info"] {
+  color: #4DA3F0;
+}
+
+@keyframes statusEntra {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

@@ -1,0 +1,230 @@
+/* ============================================================
+   BLACK FRIDAY — tema preto + dourado.
+   Carregado DEPOIS do app.css / paginas.css, só no app, login,
+   importador e galeria. O ADMIN NÃO CARREGA este arquivo.
+   Para desligar o tema: tire o <link> deste arquivo das páginas.
+   Erros/alertas continuam vermelhos de propósito (--marca não muda).
+   ============================================================ */
+:root {
+  --bf-ouro: #FFC400;
+  --bf-ouro-claro: #FFE066;
+  --bf-ouro-escuro: #B07F00;
+  --bf-preto: #000;
+  --bf-preto-2: #0B0B0B;
+  --bf-brilho: 0 0 14px rgba(255, 196, 0, .55);
+
+  /* superfícies de marca viram preto (texto branco continua legível) */
+  --gradient-primary: linear-gradient(135deg, #1D1D1D 0%, #000 65%);
+  --grad-marca: linear-gradient(135deg, #1D1D1D 0%, #000 65%);
+  --sombra-marca: 0 8px 22px rgba(255, 196, 0, .30);
+  --foco: 0 0 0 3px rgba(255, 196, 0, .35);
+
+  /* acentos que eram vermelho de marca */
+  --color-red: var(--bf-ouro);
+  --color-red-alt: var(--bf-ouro-escuro);
+  --color-border-top-spiner: var(--bf-ouro);
+}
+
+
+/* ------------------------------------------------------------
+   APP — topo
+   ------------------------------------------------------------ */
+body .topo {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(255, 196, 0, .07) 46px 48px),
+    linear-gradient(180deg, #000 0%, #0B0B0B 100%);
+  box-shadow:
+    0 6px 18px rgba(255, 196, 0, .35),
+    inset 0 -2px 0 var(--bf-ouro),
+    inset 0 -10px 18px -10px rgba(255, 196, 0, .55);
+}
+
+body .topo .box-input .campo-input {
+  border: 2px solid var(--bf-ouro);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 0 12px rgba(255, 196, 0, .55);
+}
+
+body .topo .box-input .campo-input:focus {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 0 18px rgba(255, 196, 0, .9);
+}
+
+body .topo .box-input .label-movie { color: #111; }
+body .topo .box-input .campo-input:focus ~ .label-movie,
+body .topo .box-input .campo-input:valid ~ .label-movie { color: var(--bf-ouro); }
+body .topo .box-input .btn-scan { color: #111; }
+
+body #btn-lateral i { color: #fff; }
+
+/* tabela de sugestões */
+body .main-list-cards .relative .sugestoes table thead tr th { border-color: rgba(255, 196, 0, .6); color: var(--bf-ouro); }
+
+/* ------------------------------------------------------------
+   APP — itens do carrinho
+   ------------------------------------------------------------ */
+body .main-list-cards .box-list #lista .item {
+  border: 1px solid rgba(0, 0, 0, .25);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .22), 0 0 0 1px rgba(255, 196, 0, .35);
+}
+
+/* excluir: preto com ícone branco */
+body .main-list-cards .box-list #lista .item .btn-apagar {
+  background: #000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 196, 0, .45);
+}
+
+/* + e − : branco com borda dourada */
+body .main-list-cards .box-list #lista .item .buttons .btn-minus,
+body .main-list-cards .box-list #lista .item .buttons .btn-plus {
+  color: #000;
+  border: 2px solid var(--bf-ouro);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .25), 0 0 8px rgba(255, 196, 0, .5);
+}
+
+/* Ficha IA: preto com anel dourado */
+body .btn-ficha-ia {
+  background: #000 !important;
+  box-shadow: 0 0 0 1.5px var(--bf-ouro), 0 4px 10px rgba(0, 0, 0, .4) !important;
+}
+
+/* garantia selecionada: ouro com texto preto */
+body .btn-garantia.ativo {
+  background: linear-gradient(135deg, var(--bf-ouro-claro), var(--bf-ouro));
+  box-shadow: 0 0 12px rgba(255, 196, 0, .65), 0 3px 6px rgba(0, 0, 0, .3);
+}
+body .btn-garantia.ativo .description,
+body .btn-garantia.ativo span { color: #000; }
+
+/* ------------------------------------------------------------
+   APP — barra inferior
+   ------------------------------------------------------------ */
+body .bottom-bar {
+  background: linear-gradient(180deg, #0B0B0B 0%, #000 100%);
+  border-top: 2px solid var(--bf-ouro);
+  box-shadow: 0 -6px 22px rgba(255, 196, 0, .35), inset 0 2px 10px rgba(255, 196, 0, .25);
+}
+
+body .bottom-bar .box-btn .btn:nth-child(n) {
+  color: #fff;
+  background: #0D0D0D;
+  border: 1.5px solid rgba(255, 196, 0, .45);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .6), inset 0 0 10px rgba(255, 196, 0, .08);
+}
+
+body .bottom-bar .box-btn .btn.active:nth-child(n),
+body .bottom-bar .box-btn .btn.btn-acao:active {
+  color: #000;
+  background: linear-gradient(145deg, var(--bf-ouro-claro) 0%, var(--bf-ouro) 55%, #E5A800 100%);
+  border-color: var(--bf-ouro-claro);
+  box-shadow: 0 0 22px rgba(255, 196, 0, .75), 0 4px 12px rgba(0, 0, 0, .5);
+}
+
+/* ------------------------------------------------------------
+   APP — menu lateral, popups, empréstimo, galeria, splash
+   ------------------------------------------------------------ */
+body .card-loja .box-resumo-base .content-resumo p span { color: #111; }
+body .menu-lateral .upload .box-priv::before { background: var(--bf-ouro); }
+body .sair-conta:hover { background: #2A2A2A; }
+
+body .popup-base__topo { border-bottom: 2px solid var(--bf-ouro); }
+body .popup-base__selo { color: var(--bf-ouro-escuro); }
+body .popup-base__botao {
+  color: var(--bf-ouro);
+  border: 1.5px solid var(--bf-ouro);
+}
+
+body .emp-topo { background: linear-gradient(180deg, #000, #111); border-bottom: 2px solid var(--bf-ouro); }
+body .emp-preco { color: var(--bf-ouro-escuro); }
+
+body .indicadores-galeria .indicador.ativo { background: var(--bf-ouro); }
+body .carrossel-topo { border-bottom: 2px solid var(--bf-ouro); }
+
+body .fundo-spiner { background: #000; }
+
+/* scanner */
+body .titlle-scan::before { background: var(--bf-ouro); box-shadow: 0 0 0 0 rgba(255, 196, 0, .6); }
+body .scanner-acoes .fechar-scan:active { background: var(--bf-ouro); color: #000; }
+body .box-item-scan strong { background: var(--bf-ouro); color: #000; }
+
+/* estado vazio */
+body .ev-icone::before {
+  background: radial-gradient(circle at 30% 25%, #FFF3C2 0%, #FFF8DC 55%, #FFFCEF 100%);
+  box-shadow: 0 14px 28px rgba(255, 196, 0, .25), inset 0 0 0 1px rgba(176, 127, 0, .2);
+}
+body .ev-icone::after { border-color: rgba(176, 127, 0, .45); }
+body .ev-icone i { filter: drop-shadow(0 5px 6px rgba(176, 127, 0, .35)); }
+body .ev-badge { background: #000; border-color: var(--bf-ouro); color: var(--bf-ouro); box-shadow: 0 4px 10px rgba(255, 196, 0, .35); }
+body .ev-btn { color: var(--bf-ouro); box-shadow: 0 10px 20px rgba(255, 196, 0, .25), 0 0 0 1.5px var(--bf-ouro); }
+
+/* ------------------------------------------------------------
+   PÁGINAS (login, importador, galeria) — escuro + dourado
+   ------------------------------------------------------------ */
+body.pagina {
+  --fundo: #050505;
+  --superficie: #111113;
+  --superficie-2: #0A0A0B;
+  --texto: #F5F5F5;
+  --texto-suave: #A8A8B0;
+  --borda: #34343B;
+  --marca-suave: rgba(255, 196, 0, .12);
+  --sucesso-suave: rgba(22, 163, 74, .18);
+  --info-suave: rgba(0, 104, 189, .22);
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(255, 196, 0, .18), transparent 60%),
+    #050505;
+  color: var(--texto);
+}
+
+body.pagina .topo-pagina {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(255, 196, 0, .07) 46px 48px),
+    linear-gradient(180deg, #000 0%, #0B0B0B 100%);
+  box-shadow: 0 6px 18px rgba(255, 196, 0, .35), inset 0 -2px 0 var(--bf-ouro);
+}
+body.pagina .marca__nome em { color: var(--bf-ouro); }
+body.pagina .cartao { border-color: rgba(255, 196, 0, .25); }
+body.pagina .cartao__titulo i { color: var(--bf-ouro); }
+
+body.pagina .botao--primario {
+  color: #000;
+  background: linear-gradient(145deg, var(--bf-ouro-claro) 0%, var(--bf-ouro) 60%, #E5A800 100%);
+  box-shadow: 0 0 18px rgba(255, 196, 0, .45), 0 6px 14px rgba(0, 0, 0, .45);
+}
+body.pagina .botao--primario.carregando::after { border-color: rgba(0, 0, 0, .35); border-top-color: #000; }
+
+body.pagina .campo input:focus,
+body.pagina .campo select:focus,
+body.pagina .confirmar__campo:focus { border-color: var(--bf-ouro); box-shadow: var(--foco); }
+
+body.pagina .upload:active,
+body.pagina .upload:hover { border-color: var(--bf-ouro); }
+body.pagina .upload__icone { color: var(--bf-ouro); }
+body.pagina .carregando-anel { border-top-color: var(--bf-ouro); }
+
+/* login */
+body.pagina-login .login__titulo { color: #fff; text-shadow: 0 0 18px rgba(255, 196, 0, .35); }
+body.pagina-login .login__titulo em { color: var(--bf-ouro); }
+body.pagina-login .login__sub { color: var(--texto-suave); }
+body.pagina-login .login__logo { box-shadow: 0 0 0 2px var(--bf-ouro), 0 0 26px rgba(255, 196, 0, .5); }
+body.pagina-login .login__cartao { border-color: var(--bf-ouro); box-shadow: 0 0 26px rgba(255, 196, 0, .28), var(--sombra-g); }
+body.pagina-login .login__token { color: #D8D8DE; }
+
+/* importador */
+body.pagina-importador .loja-verificada__nome { color: #fff; }
+body.pagina-importador .loja-verificada__sigla { color: var(--texto-suave); }
+body.pagina-importador .topo-pagina .importador-loja { border-color: var(--bf-ouro); }
+
+/* galeria */
+body.pagina-galeria .galeria-ponto.ativo { background: var(--bf-ouro); }
+body.pagina-galeria .galeria-estado__icone { color: var(--bf-ouro); }
+body.pagina-galeria .galeria-contador { border: 1px solid rgba(255, 196, 0, .5); color: var(--bf-ouro); }
+body.pagina-galeria .galeria-seta { border: 1px solid rgba(255, 196, 0, .4); }
+
+body.pagina .botao--escuro { background: #000; color: var(--bf-ouro); border-color: var(--bf-ouro); }
+
+/* busca por voz / vencimento */
+body .btn-voz { color: #111; }
+body .btn-voz.ouvindo { color: #000; background: var(--bf-ouro); animation-name: voz-pulso-bf; }
+@keyframes voz-pulso-bf { 0% { box-shadow: 0 0 0 0 rgba(255,196,0,.6); } 100% { box-shadow: 0 0 0 11px rgba(255,196,0,0); } }
+body .acesso-ate--alerta { color: #000; background: var(--bf-ouro); }

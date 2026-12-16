@@ -1,0 +1,94 @@
+/* BOTÃO — .botao + variações (--primario --escuro --contorno --perigo --sucesso --sm --bloco) */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 20px;
+  border: 1.5px solid transparent;
+  border-radius: var(--raio-m);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  line-height: 1;
+  color: var(--branco);
+  background: var(--grafite-2);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--rapido) var(--ease);
+}
+
+.botao:active {
+  transform: scale(.98);
+}
+
+.botao:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.botao--primario {
+  background: var(--grad-marca);
+}
+
+.botao--escuro {
+  background: var(--grad-escuro);
+}
+
+.botao--sucesso {
+  background: var(--sucesso);
+}
+
+.botao--contorno {
+  background: transparent;
+  color: var(--texto);
+  border-color: var(--borda);
+}
+
+.botao--perigo {
+  background: var(--perigo-suave);
+  color: var(--marca-clara);
+  border-color: rgba(209, 0, 45, .35);
+}
+
+.botao--aviso {
+  background: var(--aviso-suave);
+  color: var(--aviso);
+  border-color: rgba(217, 119, 6, .35);
+}
+
+.botao--sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 13px;
+  border-radius: var(--raio-s);
+}
+
+.botao--bloco {
+  width: 100%;
+}
+
+/* estado "processando" */
+.botao.carregando {
+  pointer-events: none;
+  color: transparent;
+  position: relative;
+}
+
+.botao.carregando::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, .45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: giro .7s linear infinite;
+}
+
+@keyframes giro {
+  to {
+    transform: rotate(360deg);
+  }
+}

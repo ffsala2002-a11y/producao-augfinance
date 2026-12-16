@@ -1,0 +1,73 @@
+/* UPLOAD — área de escolher arquivo. <label class="upload"><input type=file hidden> ... */
+.upload-grupo {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.upload {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 2px dashed var(--borda);
+  border-radius: var(--raio-m);
+  background: var(--superficie-2);
+  color: var(--texto);
+  cursor: pointer;
+  transition: border-color var(--rapido), background var(--rapido);
+}
+
+.upload:active {
+  border-color: var(--marca);
+}
+
+.upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.upload__icone {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--raio-s);
+  background: var(--marca-suave);
+  color: var(--marca);
+  font-size: 18px;
+}
+
+.upload__texto {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.upload__titulo {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.upload__nome {
+  font-size: 12.5px;
+  color: var(--texto-suave);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload.tem-arquivo {
+  border-style: solid;
+  border-color: var(--sucesso);
+  background: var(--sucesso-suave);
+}
+
+.upload.tem-arquivo .upload__icone {
+  background: var(--sucesso);
+  color: #fff;
+}

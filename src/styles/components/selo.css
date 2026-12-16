@@ -1,0 +1,42 @@
+/* SELO (etiqueta de status) */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--raio-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+  border: 1px solid var(--borda);
+}
+
+.selo--sucesso {
+  background: var(--sucesso-suave);
+  color: var(--sucesso);
+  border-color: rgba(22, 163, 74, .35);
+}
+
+.selo--aviso {
+  background: var(--aviso-suave);
+  color: var(--aviso);
+  border-color: rgba(217, 119, 6, .35);
+}
+
+.selo--perigo {
+  background: var(--perigo-suave);
+  color: var(--marca-clara);
+  border-color: rgba(209, 0, 45, .35);
+}
+
+.selo--info {
+  background: var(--info-suave);
+  color: #4DA3F0;
+  border-color: rgba(0, 104, 189, .4);
+}
+
+[data-tema="escuro"] .selo--sucesso {
+  color: #4ADE80;
+}

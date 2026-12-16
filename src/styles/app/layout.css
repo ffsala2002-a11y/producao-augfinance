@@ -1,0 +1,66 @@
+/* LAYOUT DO APP — corpo da página, seções (rotas) e fundo escurecido */
+body.dark {
+    --theme-bg: #1e1e1e;
+    --theme-text: var(--color-white);
+    background: #121212;
+}
+
+/* iOS Safari: 100vh = viewport "grande" (barra recolhida), maior que a área
+   visível. Após reload, o Safari rolava o documento p/ cima e o cabeçalho sumia.
+   Solução: travar html/body na viewport visível (dvh) e sem rolagem própria. */
+html {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;   /* fallback */
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg-black);
+}
+
+.rota {
+    position: relative;
+    inset: 0;
+    display: none;
+    background-color: var(--color-white);
+    z-index: 1;
+}
+
+.rota.active {
+    display: flex;
+    animation: rootReverse 0.3s ease;
+    /* mostra a página ativa */
+}
+
+@keyframes rootReverse {
+    0% {
+        transform: translateY(120%) scale(0.2);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0%) scale(1);
+        opacity: 1;
+    }
+}
+
+.fundo {
+    position: fixed;
+    z-index: 3;
+    inset: 0;
+    opacity: 0;
+    display: none;
+    transition: 0.7s ease;
+    background: rgba(22, 22, 22, 0.877);
+}
+
+.fundo.active-fundo {
+    opacity: 1;
+    display: block;
+}

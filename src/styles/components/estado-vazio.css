@@ -1,0 +1,148 @@
+/* =====================================================
+   ESTADO "CARRINHO VAZIO" — Home, Crediário e Cartão
+   ===================================================== */
+
+.estado-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 28px 36px;
+  animation: evEntrada 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ícone */
+.ev-icone {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+}
+
+/* disco com degradê suave */
+.ev-icone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #FFE1E7 0%, #FFEFF2 55%, #FFF8F9 100%);
+}
+
+/* anel tracejado girando devagar */
+.ev-icone::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(209, 0, 45, 0.3);
+  animation: evGiro 28s linear infinite;
+}
+
+.ev-icone i {
+  position: relative;
+  z-index: 1;
+  font-size: 42px;
+  color: var(--color-red-alt);
+  filter: drop-shadow(0 5px 6px rgba(209, 0, 45, 0.28));
+  animation: evFlutuar 3.2s ease-in-out infinite;
+}
+
+/* selinho com o número de itens */
+.ev-badge {
+  position: absolute;
+  z-index: 2;
+  top: 2px;
+  right: -2px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-white);
+  background: var(--gradient-primary);
+  border: 3px solid var(--color-white);
+}
+
+.ev-titulo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #1F2937;
+}
+
+.ev-texto {
+  max-width: 270px;
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #6B7280;
+}
+
+/* botão */
+.ev-btn {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-white);
+  cursor: pointer;
+  background: var(--gradient-primary);
+}
+
+/*UM TESTE NO MOBILE*/
+.ev-btn:hover {
+  transform: scale(0.8);
+}
+
+.ev-btn:active {
+  transform: scale(0.5);
+}
+
+@keyframes evEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes evFlutuar {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes evGiro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .estado-vazio,
+  .ev-icone::after,
+  .ev-icone i {
+    animation: none;
+  }
+}

@@ -1,0 +1,131 @@
+/* =====================================================
+   ALERTA — popup estilo notificação de celular
+   ===================================================== */
+.alerta {
+    --alerta-cor: var(--info);
+    --alerta-cor2: #2b8cff;
+    position: fixed;
+    z-index: var(--z-alerta);
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    left: 50%;
+    width: min(92vw, 400px);
+    padding: 14px 40px 17px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.97);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    transform: translate(-50%, -160%);
+    opacity: 0;
+    pointer-events: none;
+    touch-action: pan-x;
+    transition:
+        transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15),
+        opacity 0.25s ease;
+}
+
+.alerta.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.alerta--sucesso {
+    --alerta-cor: var(--sucesso);
+    --alerta-cor2: #34D07A;
+}
+
+.alerta--erro {
+    --alerta-cor: var(--marca);
+    --alerta-cor2: var(--marca-clara);
+}
+
+.alerta--info {
+    --alerta-cor: var(--info);
+    --alerta-cor2: #2b8cff;
+}
+
+.alerta-icone {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 18px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--alerta-cor2), var(--alerta-cor));
+}
+
+.alerta-corpo {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.alerta-titulo {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.1px;
+    color: #111827;
+}
+
+.alerta-msg {
+    font-size: 13px;
+    line-height: 1.35;
+    color: #4B5563;
+    overflow-wrap: anywhere;
+}
+
+.alerta-fechar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    font-size: 12px;
+    color: #9CA3AF;
+    background: #F3F4F6;
+    cursor: pointer;
+}
+
+/* barra de tempo */
+.alerta-barra {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3.5px;
+    width: 100%;
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--alerta-cor), var(--alerta-cor2));
+}
+
+.alerta.show .alerta-barra {
+    animation: alertaBarra var(--alerta-tempo, 3000ms) linear forwards;
+}
+
+@keyframes alertaBarra {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alerta {
+        transition: opacity 0.2s ease;
+    }
+}
+

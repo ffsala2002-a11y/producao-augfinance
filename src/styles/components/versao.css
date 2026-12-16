@@ -1,0 +1,78 @@
+/* Bloqueio de versão do app (Cordova) */
+.bloqueio-versao {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-alerta);
+  display: grid;
+  place-items: center;
+  padding: var(--e5);
+  background: var(--preto);
+  color: var(--branco);
+}
+
+.bloqueio-versao__caixa {
+  width: min(100%, 380px);
+  display: grid;
+  gap: var(--e4);
+  text-align: center;
+  justify-items: center;
+}
+
+.bloqueio-versao h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.bloqueio-versao p {
+  margin: 0;
+  color: var(--cinza-400);
+  font-size: 14px;
+}
+
+.bloqueio-versao dl {
+  width: 100%;
+  display: grid;
+  gap: var(--e2);
+  margin: 0;
+}
+
+.bloqueio-versao dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--e3) var(--e4);
+  border-radius: var(--raio-m);
+  border: 1px solid var(--grafite-2);
+}
+
+.bloqueio-versao dt {
+  color: var(--cinza-400);
+  font-size: 13px;
+}
+
+.bloqueio-versao dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.bloqueio-versao__botao {
+  width: 100%;
+  display: inline-flex;
+  gap: var(--e2);
+  justify-content: center;
+  align-items: center;
+  padding: var(--e4);
+  border-radius: var(--raio-m);
+  background: var(--grad-marca);
+  color: var(--branco);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.bloqueio-versao__link {
+  background: none;
+  border: 0;
+  color: var(--cinza-300);
+  font-size: 14px;
+  text-decoration: underline;
+  padding: var(--e2);
+}

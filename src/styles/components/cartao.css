@@ -1,0 +1,53 @@
+/* CARTÃO (bloco de conteúdo) */
+.cartao {
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  padding: 20px;
+}
+
+.cartao+.cartao {
+  margin-top: 14px;
+}
+
+.cartao__titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.cartao__titulo i {
+  color: var(--marca);
+  font-size: 14px;
+}
+
+.cartao__texto {
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.cabecalho-secao {
+  margin: 4px 0 18px;
+}
+
+.cabecalho-secao h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+  color: var(--texto);
+}
+
+.cabecalho-secao p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}

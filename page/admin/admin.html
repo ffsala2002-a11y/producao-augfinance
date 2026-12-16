@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#D1002D">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>AUG — Admin</title>
+
+  <link rel="stylesheet" href="../../src/styles/paginas.css">
+  <link rel="stylesheet" href="../../src/styles/pages/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa+One&display=swap" rel="stylesheet">
+  <link rel="manifest" href="./manifest-admin.json">
+  <link rel="icon" href="../../src/assets/img/admin.png" type="image/png">
+</head>
+
+<body class="pagina pagina-admin" data-tema="escuro">
+
+  <!-- ===================== LOGIN ===================== -->
+  <main id="telaLoginAdmin" class="admin-login">
+
+    <header class="admin-login__marca">
+      <img class="admin-login__logo" src="../../src/assets/img/logoaugfinance.png" alt="">
+      <h1>AUG <em>ADMIN</em></h1>
+      <p>Acesso restrito</p>
+    </header>
+
+    <form id="formAdmin" class="cartao" novalidate>
+      <div class="grupo-campos">
+        <div class="campo">
+          <label for="emailAdmin">E-mail</label>
+          <input type="email" id="emailAdmin" autocomplete="username" placeholder="admin@empresa.com" required>
+        </div>
+        <div class="campo">
+          <label for="senhaAdmin">Senha</label>
+          <input type="password" id="senhaAdmin" autocomplete="current-password" placeholder="Senha" required>
+        </div>
+      </div>
+      <p id="erroAdmin" class="status" role="alert"></p>
+      <button type="submit" id="btnLoginAdmin" class="botao botao--primario botao--bloco" style="margin-top:16px">
+        <i class="fa-solid fa-lock"></i> Entrar
+      </button>
+    </form>
+
+  </main>
+
+  <!-- ===================== PAINEL ===================== -->
+  <div id="telaAdmin" hidden>
+
+    <header class="topo-pagina">
+      <div class="marca">
+        <img class="marca__logo" src="../../src/assets/img/logoaugfinance.png" alt="">
+        <div>
+          <span class="marca__nome">AUG <em>ADMIN</em></span>
+          <span class="marca__sub">Painel de controle</span>
+        </div>
+      </div>
+      <button type="button" id="btnLogoutAdmin" class="botao botao--sm admin-sair">
+        <i class="fa-solid fa-right-from-bracket"></i> Sair
+      </button>
+    </header>
+
+    <main class="conteudo-pagina admin-conteudo">
+
+      <!-- INÍCIO -->
+      <section id="painel-home" class="painel ativo">
+        <div class="cabecalho-secao">
+          <h1>Painel</h1>
+          <p>Visão geral de lojas e acessos</p>
+        </div>
+
+        <div class="resumo">
+          <div class="resumo__item"><strong id="resLojas">0</strong><span>Lojas</span></div>
+          <div class="resumo__item"><strong id="resTokens">0</strong><span>Tokens ativos</span></div>
+          <div class="resumo__item"><strong id="resEmUso">0</strong><span>Em uso agora</span></div>
+        </div>
+
+        <div id="listaLojas" class="lojas-grid"></div>
+      </section>
+
+      <!-- NOVA LOJA -->
+      <section id="painel-criarLoja" class="painel">
+        <div class="cabecalho-secao">
+          <h1>Nova loja</h1>
+          <p>Cadastre uma loja no sistema</p>
+        </div>
+        <div class="cartao">
+          <div class="cartao__titulo"><i class="fa-solid fa-store"></i> Dados da loja</div>
+          <div class="grupo-campos">
+            <div class="campo"><label for="nomeLoja">Nome</label><input type="text" id="nomeLoja" maxlength="80" placeholder="Nome da loja"></div>
+            <div class="campo"><label for="siglaLoja">Sigla</label><input type="text" id="siglaLoja" maxlength="10" autocapitalize="characters" placeholder="Ex.: LJ01"><span class="campo__ajuda">3 a 10 letras ou números.</span></div>
+            <div class="campo campo--icone">
+              <label for="senhaLoja">Senha de acesso</label>
+              <input type="text" id="senhaLoja" maxlength="100" autocomplete="off" placeholder="Mínimo 8 caracteres">
+              <button type="button" class="campo__acao" data-gerar-senha="senhaLoja" aria-label="Gerar senha forte"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+            </div>
+            <button type="button" class="botao botao--primario botao--bloco" id="btnCriarLoja"><i class="fa-solid fa-check"></i> Criar loja</button>
+          </div>
+          <p id="statusCriarLoja" class="status"></p>
+        </div>
+      </section>
+
+      <!-- SENHA -->
+      <section id="painel-senha" class="painel">
+        <div class="cabecalho-secao">
+          <h1>Senha da loja</h1>
+          <p>Defina uma nova senha de acesso</p>
+        </div>
+        <div class="cartao">
+          <div class="cartao__titulo"><i class="fa-solid fa-key"></i> Alterar senha</div>
+          <div class="grupo-campos">
+            <div class="campo"><label for="selectLojaSenha">Loja</label><select id="selectLojaSenha"></select></div>
+            <div class="campo campo--icone">
+              <label for="novaSenha">Nova senha</label>
+              <input type="text" id="novaSenha" maxlength="100" autocomplete="off" placeholder="Mínimo 8 caracteres">
+              <button type="button" class="campo__acao" data-gerar-senha="novaSenha" aria-label="Gerar senha forte"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+            </div>
+            <p class="cartao__texto" style="margin:0"><i class="fa-solid fa-shield-halved"></i> As senhas ficam criptografadas e não podem ser exibidas depois. Ao trocar, os aparelhos conectados nessa loja são desconectados.</p>
+            <button type="button" class="botao botao--primario botao--bloco" id="btnSalvarSenha"><i class="fa-solid fa-floppy-disk"></i> Salvar senha</button>
+          </div>
+          <p id="statusSenha" class="status"></p>
+        </div>
+      </section>
+
+      <!-- TOKENS -->
+      <section id="painel-tokens" class="painel">
+        <div class="cabecalho-secao">
+          <h1>Tokens de acesso</h1>
+          <p>Um token por vendedor</p>
+        </div>
+
+        <div class="cartao">
+          <div class="cartao__titulo"><i class="fa-solid fa-ticket"></i> Gerar novo token</div>
+          <div class="grupo-campos">
+            <div class="campo"><label for="tokenNomePessoa">Nome da pessoa</label><input type="text" id="tokenNomePessoa" maxlength="80" placeholder="Nome da pessoa"></div>
+            <div class="campo"><label for="tokenExpiracao">Válido até</label><input type="date" id="tokenExpiracao"></div>
+            <button type="button" class="botao botao--primario botao--bloco" id="btnGerarToken"><i class="fa-solid fa-key"></i> Gerar token</button>
+          </div>
+
+          <div id="tokenGerado" class="token-gerado" hidden>
+            <span class="token-gerado__rotulo">Token gerado — copie e envie agora</span>
+            <div class="token-gerado__valor" id="tokenGeradoValor"></div>
+            <button type="button" class="botao botao--sm botao--contorno" id="btnCopiarToken"><i class="fa-regular fa-copy"></i> Copiar</button>
+          </div>
+          <p id="statusGerarToken" class="status"></p>
+        </div>
+
+        <div class="cartao">
+          <div class="cartao__titulo"><i class="fa-solid fa-list"></i> Tokens — <span id="totalTokens">0</span> no total</div>
+          <div id="listaTokens" class="tokens-lista"></div>
+        </div>
+      </section>
+
+      <!-- IMPORTAR -->
+      <section id="painel-importar" class="painel">
+        <div class="cabecalho-secao">
+          <h1>Importar base</h1>
+          <p>Envie produtos e garantias para a nuvem</p>
+        </div>
+        <div class="cartao">
+          <div class="cartao__titulo"><i class="fa-solid fa-cloud-arrow-up"></i> Arquivos</div>
+          <div class="grupo-campos" style="margin-bottom:16px">
+            <div class="campo"><label for="selectLoja">Loja</label><select id="selectLoja"></select></div>
+          </div>
+          <div class="upload-grupo">
+            <label class="upload">
+              <input type="file" id="fileProd" accept=".txt,text/plain">
+              <span class="upload__icone"><i class="fa-solid fa-boxes-stacked"></i></span>
+              <span class="upload__texto"><span class="upload__titulo">Produtos (.txt)</span><span class="upload__nome" data-padrao="Toque para escolher">Toque para escolher</span></span>
+            </label>
+            <label class="upload">
+              <input type="file" id="fileGar" accept=".txt,text/plain">
+              <span class="upload__icone"><i class="fa-solid fa-shield-halved"></i></span>
+              <span class="upload__texto"><span class="upload__titulo">Garantias (.txt)</span><span class="upload__nome" data-padrao="Toque para escolher">Toque para escolher</span></span>
+            </label>
+          </div>
+          <button type="button" class="botao botao--primario botao--bloco" id="btnImportar" disabled><i class="fa-solid fa-cloud-arrow-up"></i> Importar para a nuvem</button>
+          <p id="statusImport" class="status"></p>
+        </div>
+      </section>
+
+      <!-- ZONA DE RISCO -->
+      <section id="painel-risco" class="painel">
+        <div class="cabecalho-secao">
+          <h1>Zona de risco</h1>
+          <p>Ações que não podem ser desfeitas</p>
+        </div>
+
+        <div class="cartao cartao--risco">
+          <div class="cartao__titulo"><i class="fa-solid fa-database"></i> Apagar banco de uma loja</div>
+          <p class="cartao__texto">Remove todos os produtos e garantias. A loja continua cadastrada.</p>
+          <div class="grupo-campos">
+            <div class="campo"><label for="selectLojaApagar">Loja</label><select id="selectLojaApagar"></select></div>
+            <button type="button" class="botao botao--perigo botao--bloco" id="btnApagarBanco"><i class="fa-solid fa-trash"></i> Apagar banco</button>
+          </div>
+          <p id="statusApagar" class="status"></p>
+        </div>
+
+        <div class="cartao cartao--risco">
+          <div class="cartao__titulo"><i class="fa-solid fa-store-slash"></i> Apagar loja</div>
+          <p class="cartao__texto">Remove a loja, os dados dela e desconecta os aparelhos.</p>
+          <div class="grupo-campos">
+            <div class="campo"><label for="selectLojaRemover">Loja</label><select id="selectLojaRemover"></select></div>
+            <button type="button" class="botao botao--perigo botao--bloco" id="btnApagarLoja"><i class="fa-solid fa-xmark"></i> Apagar loja</button>
+          </div>
+          <p id="statusApagarLoja" class="status"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="admin-nav" aria-label="Seções do painel">
+      <button type="button" class="admin-nav__btn ativo" data-painel="home"><i class="fa-solid fa-house"></i><span>Início</span></button>
+      <button type="button" class="admin-nav__btn" data-painel="criarLoja"><i class="fa-solid fa-store"></i><span>Loja</span></button>
+      <button type="button" class="admin-nav__btn" data-painel="senha"><i class="fa-solid fa-key"></i><span>Senha</span></button>
+      <button type="button" class="admin-nav__btn" data-painel="tokens"><i class="fa-solid fa-ticket"></i><span>Tokens</span></button>
+      <button type="button" class="admin-nav__btn" data-painel="importar"><i class="fa-solid fa-cloud-arrow-up"></i><span>Importar</span></button>
+      <button type="button" class="admin-nav__btn admin-nav__btn--risco" data-painel="risco"><i class="fa-solid fa-triangle-exclamation"></i><span>Risco</span></button>
+    </nav>
+
+  </div>
+
+  <script type="module" src="../../src/pages/admin.js"></script>
+</body>
+
+</html>

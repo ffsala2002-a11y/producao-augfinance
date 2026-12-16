@@ -1,0 +1,29 @@
+/* ============================================================
+   APP.CSS — entrada única dos estilos do aplicativo.
+   Ordem: tokens → base → componentes → telas (features).
+   ============================================================ */
+@import url('./tokens.css');
+@import url('./base.css');
+
+/* Componentes reutilizáveis */
+@import url('./components/alerta.css');
+@import url('./components/estado-vazio.css');
+@import url('./components/spinner.css');
+@import url('./components/popup-base.css');
+@import url('./components/versao.css');
+
+/* Telas / features */
+@import url('./app/layout.css');
+@import url('./app/home.css');
+@import url('./app/scanner.css');
+@import url('./app/voz.css');
+@import url('./app/vencimento.css');
+@import url('./app/menu-lateral.css');
+@import url('./app/carrinho-item.css');
+@import url('./app/carrossel.css');
+@import url('./app/financiamento.css');
+@import url('./app/cartao.css');
+@import url('./app/compartilhar.css');
+@import url('./app/seguro.css');
+@import url('./app/emprestimo.css');
+@import url('./app/ficha-ia.css');

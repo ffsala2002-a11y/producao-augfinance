@@ -1,0 +1,128 @@
+/* LOGIN */
+.pagina-login {
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+}
+
+.login {
+  flex: 1;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: calc(36px + env(safe-area-inset-top, 0px)) 20px 8px;
+}
+
+.login__marca {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.login__logo {
+  width: 104px;
+  height: 104px;
+  border-radius: 22px;
+  box-shadow: var(--sombra-m);
+}
+
+.login__titulo {
+  margin-top: 16px;
+  font-family: var(--fonte-marca);
+  font-size: 38px;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  color: var(--preto);
+}
+
+.login__titulo em {
+  font-style: normal;
+  color: var(--marca);
+}
+
+.login__sub {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--cinza-500);
+}
+
+.login__cartao {
+  padding: 22px;
+  border-radius: 26px;
+  border-color: #000;
+  background: var(--grafite);
+  box-shadow: var(--sombra-g);
+}
+
+.login__erro {
+  min-height: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--marca-clara);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height var(--normal), opacity var(--normal), margin var(--normal);
+}
+
+.login__erro.active {
+  max-height: 80px;
+  opacity: 1;
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--raio-s);
+  background: var(--marca-suave);
+  border: 1px solid rgba(209, 0, 45, .4);
+}
+
+#btnEntrar {
+  margin-top: 18px;
+  min-height: 54px;
+  font-size: 16px;
+}
+
+.login .campo__ajuda {
+  min-height: 0;
+  color: var(--marca-clara);
+  font-weight: 600;
+}
+
+.login__token {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cinza-700);
+  text-decoration: none;
+}
+
+.login__token i {
+  color: #25D366;
+  font-size: 18px;
+}
+
+.login__token:active {
+  opacity: .6;
+}
+
+.login__cartao.tremer {
+  animation: tremer .4s;
+}
+
+@keyframes tremer {
+
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}

@@ -1,0 +1,293 @@
+.main-list-cards .box-list {
+    width: 110%;
+    height: 100%;
+    position: absolute;
+    top: 10rem;
+    left: -1.1rem;
+    padding-bottom: 7rem;
+    background: var(--color-white);
+}
+
+.main-list-cards .box-list #lista {
+    display: flex;
+    width: 100%;
+    height: 120%;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 5rem;
+    padding-bottom: 10rem;
+    position: relative;
+    overflow: auto;
+}
+
+.main-list-cards .box-list #lista::-webkit-scrollbar {
+    display: none;
+}
+
+.main-list-cards .box-list #lista .item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    max-height: 200px;
+    border-radius: 20px;
+    font-size: 15px;
+    color: var(--color-white);
+    overflow: hidden;
+    border: solid 1px #aaa8a8;
+    background: rgb(238, 236, 236);
+}
+
+.main-list-cards .box-list #lista .item .box-descricao {
+    width: 50%;
+    position: absolute;
+    z-index: 2;
+    top: 2.5rem;
+    left: 6.7rem;
+    /*border: solid 1px green;*/
+}
+
+.main-list-cards .box-list #lista .item .box-descricao .descricao {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--color-black);
+}
+
+.img-produto {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    position: absolute;
+    top: 1.5rem;
+    left: 0.3rem;
+    border-radius: 7px;
+    /*border: solid 1.5px #E1E1E1;*/
+}
+
+.main-list-cards .box-list #lista .item .info-produto {
+    width: 80%;
+    height: 60%;
+    display: flex;
+    gap: 0.1rem;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    z-index: 1;
+    top: 1.2rem;
+    left: 4.6rem;
+    border-radius: 10px;
+    /*border: solid 1.5px var(--color-black);*/
+    /*padding: 0.3rem 0rem;*/
+}
+
+.info-produto .NCE {
+    position: absolute;
+    left: 2rem;
+    color: #0a0a0a;
+    font-weight: bold;
+}
+
+.info-produto .NCE span {
+    color: #0041bb;
+}
+
+.info-produto .grupo {
+    position: absolute;
+    top: 4rem;
+    left: 2rem;
+    background: var(--color-bg-light-gray);
+    padding: 5px;
+    border-radius: 10px;
+    color: var(--color-black);
+}
+
+.info-produto .saldo {
+    position: absolute;
+    top: 6rem;
+    left: 7rem;
+    background: var(--color-bg-light-gray);
+    padding: 5px;
+    border-radius: 10px;
+    color: #e96004;
+}
+
+.info-produto .cor {
+    position: absolute;
+    top: 4rem;
+    left: 7rem;
+    background: var(--color-bg-light-gray);
+    padding: 5px;
+    border-radius: 10px;
+    color: var(--color-black);
+}
+
+.main-list-cards .box-list #lista .item .valor-total {
+    position: absolute;
+    top: 7rem;
+    left: 6.7rem;
+    width: 20%;
+    font-size: 14px;
+    font-weight: bold;
+    /*border: solid 1px;*/
+    color: #4ba700;
+}
+
+.valor-total span {
+    color: #0e0d0d;
+}
+
+.garantia-item {
+    display: flex;
+    gap: 8px;
+    position: absolute;
+    top: 9.5rem;
+}
+
+.btn-garantia {
+    flex: 1;
+    padding: 5px 20px;
+    border-radius: 12px;
+    background: rgba(233, 233, 233, 1);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    transition: all 0.2s;
+}
+
+.btn-garantia .description {
+    color: var(--color-black);
+}
+
+.btn-garantia span {
+    font-size: 13px;
+    font-weight: 800;
+    color: #00A710;
+}
+
+.btn-garantia.ativo {
+    background: rgba(196, 0, 0, 1);
+}
+
+.btn-garantia.ativo span {
+    color: var(--color-white);
+}
+
+.btn-garantia:active {
+    transform: scale(0.96);
+}
+
+.rota .main-list-cards .box-list #lista .item .box-quantidade {
+    position: absolute;
+    right: 1rem;
+    top: 8.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #0f0f0f;
+    font-weight: bold;
+}
+
+.main-list-cards .box-list #lista .item .buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.main-list-cards .box-list #lista .item .buttons button {
+    right: 1rem;
+    top: 4rem;
+    padding: 0.3rem 1rem;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    color: rgb(0, 0, 0);
+}
+
+.main-list-cards .box-list #lista .item .buttons .btn-minus {
+    right: 4rem;
+    color: #0028F5;
+    border: solid 1px;
+    background: rgba(255, 255, 255, 1);
+}
+
+.main-list-cards .box-list #lista .item .buttons .btn-plus {
+    right: 1rem;
+    color: #11C300;
+    border: solid 1px;
+    background: rgba(255, 255, 255, 1);
+}
+
+.main-list-cards .box-list #lista .item button {
+    right: 1rem;
+    top: 4rem;
+    padding: 0.3rem 1rem;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+
+.main-list-cards .box-list #lista .item .btn-apagar {
+    position: absolute;
+    z-index: 2;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    background: var(--gradient-primary);
+}
+
+.main-list-cards .box-list #lista .item .btn-apagar i {
+    width: 18px;
+    animation: balancarBtnApagar 2s ease infinite;
+}
+
+/* ANIMAÇÃO DA IMAGEM APGAR */
+
+@keyframes balancarBtnApagar {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    2% {
+        transform: rotate(-10deg);
+    }
+
+    10% {
+        transform: rotate(10deg);
+    }
+
+    15% {
+        transform: rotate(-8deg);
+    }
+
+    20% {
+        transform: rotate(8deg);
+    }
+
+    25% {
+        transform: rotate(0deg);
+    }
+
+    /* tempo parado */
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+/* valor ao lado do nome do seguro escolhido */
+.btn-seguro-celular .seguro-valor-mini {
+    font-size: 11px;
+    opacity: .85;
+    margin-left: 4px;
+}

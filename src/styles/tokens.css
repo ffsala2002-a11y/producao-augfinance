@@ -1,0 +1,94 @@
+/* ============================================================
+   TOKENS — identidade visual AUG (única fonte de verdade).
+   Vermelho de marca + quase-preto + branco; amarelo só no logo;
+   verde só para sucesso. Mude aqui e o site inteiro acompanha.
+   ============================================================ */
+:root {
+  /* Marca */
+  --marca: #d1002d;
+  --marca-2: #d1002d;
+  --marca-escura: #A80024;
+  --marca-clara: #FF4D6D;
+  --marca-suave: #FFF0F3;
+  --amarelo-logo: #FFCD03;
+
+  /* Neutros */
+  --preto: #0E0E10;
+  --grafite: #1C1C20;
+  --grafite-2: #26262B;
+  --cinza-900: #111827;
+  --cinza-700: #374151;
+  --cinza-500: #6B7280;
+  --cinza-400: #9CA3AF;
+  --cinza-300: #D1D5DB;
+  --cinza-200: #E5E7EB;
+  --cinza-100: #F3F4F6;
+  --cinza-50: #F8F9FB;
+  --branco: #FFFFFF;
+
+  /* Estados */
+  --sucesso: #16A34A;
+  --sucesso-suave: #E8F7EE;
+  --aviso: #D97706;
+  --aviso-suave: #FEF3E2;
+  --perigo: var(--marca);
+  --perigo-suave: var(--marca-suave);
+  --info: #0068BD;
+  --info-suave: #E8F2FC;
+
+  /* Gradientes */
+  --grad-marca: linear-gradient(135deg, var(--marca-clara) 0%, var(--marca) 55%, var(--marca-escura) 100%);
+  --grad-escuro: linear-gradient(135deg, var(--grafite-2), var(--preto));
+
+  /* Tipografia */
+  --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fonte-marca: 'Changa One', system-ui, sans-serif;
+
+  /* Escala de espaço / raio / sombra */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px;
+  --raio-s: 10px; --raio-m: 14px; --raio-g: 20px; --raio-pill: 999px;
+
+  /* Movimento */
+  --ease: cubic-bezier(.2,.9,.25,1.05);
+  --rapido: .15s;
+  --normal: .3s;
+
+  /* Camadas */
+  --z-navbar: 10;
+  --z-menu: 30;
+  --z-modal: 100;
+  --z-alerta: 2147483000;
+
+  /* Foco acessível */
+  --foco: 0 0 0 3px rgba(209,0,45,.28);
+}
+
+/* Cores "semânticas": páginas claras e escuras usam os mesmos nomes.
+   Para escurecer qualquer bloco: data-tema="escuro". */
+:root {
+  --fundo: var(--cinza-50);
+  --superficie: var(--branco);
+  --superficie-2: var(--cinza-100);
+  --texto: var(--cinza-900);
+  --texto-suave: var(--cinza-500);
+  --borda: var(--cinza-200);
+}
+
+[data-tema="escuro"] {
+  --fundo: var(--preto);
+  --superficie: var(--grafite);
+  --superficie-2: #121215;
+  --texto: #F4F4F5;
+  --texto-suave: #A0A0AA;
+  --borda: #34343B;
+  --marca-suave: rgba(209, 0, 45, .16);
+  --perigo-suave: rgba(209, 0, 45, .16);
+  --sucesso-suave: rgba(22, 163, 74, .18);
+  --aviso-suave: rgba(217, 119, 6, .18);
+  --info-suave: rgba(0, 104, 189, .22);
+  color: var(--texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --rapido: 0s; --normal: 0s; }
+}

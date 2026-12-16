@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>AUG Finance — Galeria</title>
+
+  <link rel="stylesheet" href="../../src/styles/paginas.css">
+  <link rel="stylesheet" href="../../src/styles/pages/galeria.css">
+  <!--<link rel="stylesheet" href="../../src/styles/blackfriday.css">-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa+One&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../src/assets/img/logoaugfinance.png" type="image/png">
+</head>
+
+<body class="pagina pagina-galeria" data-tema="escuro">
+
+  <!-- Carregando -->
+  <div class="galeria-estado" id="carregando">
+    <img class="galeria-estado__logo" src="../../src/assets/img/logoaugfinance.png" alt="">
+    <div class="carregando-anel"></div>
+    <p>Carregando imagens…</p>
+  </div>
+
+  <!-- Sem imagens -->
+  <div class="galeria-estado" id="erro" hidden>
+    <div class="galeria-estado__icone"><i class="fa-solid fa-image"></i></div>
+    <p>Nenhuma imagem encontrada para este produto.</p>
+  </div>
+
+  <header class="topo-pagina galeria-topo" id="topo" hidden>
+    <div class="marca">
+      <img class="marca__logo" src="../../src/assets/img/logoaugfinance.png" alt="">
+      <div>
+        <span class="marca__nome">AUG <em>FINANCEIRA</em></span>
+        <span class="galeria-desc" id="topoDesc">Galeria do produto</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="galeria-palco" id="palco" hidden>
+    <div class="galeria-trilho" id="trilho"></div>
+    <div class="galeria-contador" id="contador">1 / 1</div>
+    <button type="button" class="galeria-seta galeria-seta--esq" id="setaEsq" aria-label="Imagem anterior"><i class="fa-solid fa-chevron-left"></i></button>
+    <button type="button" class="galeria-seta galeria-seta--dir" id="setaDir" aria-label="Próxima imagem"><i class="fa-solid fa-chevron-right"></i></button>
+  </main>
+
+  <div class="galeria-pontos" id="pontos" hidden></div>
+
+  <footer class="rodape-pagina galeria-rodape" id="rodape" hidden>AUG Financeira</footer>
+
+  <script type="module" src="../../src/pages/galeria.js"></script>
+</body>
+
+</html>
